@@ -1,6 +1,5 @@
-from .inputs import TextInput
-from .parameters import CountParameters
-from .resources import Resources
-from .task import count_lines
+"""Named alignments and explicit indexes for gwflow Tasks."""
 
-__all__ = ["TextInput", "CountParameters", "Resources", "count_lines"]
+from .inputs import BamSample, CramSample
+
+__all__ = ["BamSample", "CramSample"]

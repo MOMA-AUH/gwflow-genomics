@@ -33,24 +33,24 @@ def exercise(work):
     def run(expected):
         gwflow("run", TASK)
         gwflow("wait", TASK, "--interval", "1", "--timeout", "600")
-        assert (work / "results/summary/count.txt").read_text() == f"{expected}\n"
+        assert (work / "results/summary/summary.txt").read_text() == f"{expected}\nCRAM\nCRAI\nBAM\nBAI\n"
         row = status()
         assert row["next_action"] == "reuse" and row["attempt_id"], row
         return row["attempt_id"]
 
-    first = run(2)
+    first = run("Case-01")
     gwflow("clean", TASK, "--delete")
     assert status()["next_action"] == "reuse"
-    assert run(2) == first
-    (work / "profile.toml").write_text("[count]\nminimum_length = 2\n")
+    assert run("Case-01") == first
+    (work / "profile.toml").write_text('sample_name = "Case_02"\n')
     assert status()["next_action"] == "run"
-    second = run(1)
+    second = run("Case_02")
     assert first != second
     return {"initial_attempt": first, "changed_attempt": second}
 
 
 def setup(work):
-    for name in ("workflow.py", "profile.toml", "lines.txt"):
+    for name in ("workflow.py", "profile.toml", "cram.txt", "crai.txt"):
         shutil.copy(ROOT / "example" / name, work)
     package = files("gwflow_genomics")
     assert Path(package).resolve().is_relative_to(Path(sys.prefix).resolve())
