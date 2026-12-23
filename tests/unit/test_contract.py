@@ -1,4 +1,4 @@
-"""Shared package conventions that should survive replacing the sample Task."""
+"""Shared package conventions for gwflow-genomics."""
 
 import json
 import re
@@ -20,7 +20,7 @@ class PackageContract(unittest.TestCase):
             "README.md", "LICENSE", "environment.yml", "conda-recipe/meta.yaml",
             "docs/releasing.md", "example/workflow.py", "tests/integration/run_local.py",
             ".github/dependabot.yml",
-            *(f"src/{module}/{part}.py" for part in ("__init__", "inputs", "parameters", "resources")),
+            *(f"src/{module}/{part}.py" for part in ("__init__", "inputs")),
         ):
             with self.subTest(path=path):
                 self.assertTrue((ROOT / path).read_bytes().strip())

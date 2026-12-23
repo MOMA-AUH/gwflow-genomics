@@ -26,7 +26,7 @@ test:
   imports:
     - gwflow_genomics
   commands:
-    - python -c "from gwflow_genomics import TextInput, CountParameters, count_lines"
+    - python -c "from gwflow_genomics import BamSample, CramSample"
     - python -c "import json; from importlib.resources import files; json.loads(files('gwflow_genomics').joinpath('image-manifest.json').read_text())"
 
 about:
